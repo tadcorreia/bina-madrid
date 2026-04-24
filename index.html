@@ -1,0 +1,335 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Your Name — Tech Lead</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --bg: #0f0f0f;
+    --surface: #181818;
+    --border: rgba(255,255,255,0.08);
+    --accent: #e03535;
+    --accent-dim: rgba(224,53,53,0.12);
+    --accent-border: rgba(224,53,53,0.28);
+    --text: #f0ede6;
+    --text-muted: rgba(240,237,230,0.45);
+    --radius: 16px;
+  }
+
+  html, body {
+    min-height: 100vh;
+    background: var(--bg);
+    color: var(--text);
+    font-family: 'DM Sans', sans-serif;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 1.5rem 1rem;
+  }
+
+  body::before {
+    content: '';
+    position: fixed;
+    inset: 0;
+    background-image:
+      linear-gradient(rgba(255,255,255,0.025) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(255,255,255,0.025) 1px, transparent 1px);
+    background-size: 40px 40px;
+    pointer-events: none;
+    z-index: 0;
+  }
+
+  .card {
+    position: relative;
+    z-index: 1;
+    width: 100%;
+    max-width: 420px;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    overflow: hidden;
+    animation: fadeUp 0.6s ease both;
+  }
+
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(20px); }
+    to   { opacity: 1; transform: translateY(0); }
+  }
+
+  .card::before {
+    content: '';
+    display: block;
+    height: 3px;
+    background: var(--accent);
+  }
+
+  .card-inner {
+    padding: clamp(1.25rem, 5vw, 2rem);
+  }
+
+  .header {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    margin-bottom: 1.5rem;
+  }
+
+  .avatar {
+    width: 54px;
+    height: 54px;
+    border-radius: 50%;
+    background: var(--accent-dim);
+    border: 1px solid var(--accent-border);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-family: 'DM Serif Display', serif;
+    font-size: 19px;
+    color: var(--accent);
+    flex-shrink: 0;
+  }
+
+  .badge {
+    font-size: 11px;
+    font-weight: 500;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--accent);
+    background: var(--accent-dim);
+    border: 1px solid var(--accent-border);
+    border-radius: 6px;
+    padding: 4px 10px;
+    white-space: nowrap;
+  }
+
+  .name {
+    font-family: 'DM Serif Display', serif;
+    font-size: clamp(22px, 6vw, 28px);
+    font-weight: 400;
+    line-height: 1.15;
+    color: var(--text);
+    margin-bottom: 5px;
+  }
+
+  .tagline {
+    font-size: 14px;
+    color: var(--text-muted);
+    font-weight: 300;
+    line-height: 1.5;
+  }
+
+  .divider {
+    height: 1px;
+    background: var(--border);
+    margin: 1.4rem 0;
+  }
+
+  .contacts {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    margin-bottom: 1.25rem;
+  }
+
+  .btn {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 13px 14px;
+    border-radius: 10px;
+    border: 1px solid var(--border);
+    background: rgba(255,255,255,0.03);
+    color: var(--text);
+    font-family: 'DM Sans', sans-serif;
+    font-size: 14px;
+    font-weight: 400;
+    text-decoration: none;
+    transition: border-color 0.2s, background 0.2s;
+    -webkit-tap-highlight-color: transparent;
+    min-height: 52px;
+  }
+
+  .btn:hover, .btn:active {
+    border-color: var(--accent-border);
+    background: var(--accent-dim);
+  }
+
+  .btn-icon {
+    width: 32px;
+    height: 32px;
+    border-radius: 8px;
+    background: rgba(255,255,255,0.06);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+  }
+
+  .btn-icon svg { width: 15px; height: 15px; }
+
+  .btn-label { flex: 1; min-width: 0; }
+
+  .btn-label-top {
+    font-size: 10px;
+    color: var(--text-muted);
+    text-transform: uppercase;
+    letter-spacing: 0.07em;
+    display: block;
+    margin-bottom: 1px;
+  }
+
+  .btn-label-main {
+    display: block;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+
+  .qr-section {
+    background: rgba(255,255,255,0.03);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 1.1rem;
+    display: flex;
+    align-items: center;
+    gap: 1.1rem;
+  }
+
+  #qrcode {
+    flex-shrink: 0;
+    background: #fff;
+    border-radius: 8px;
+    padding: 6px;
+    width: 88px;
+    height: 88px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  #qrcode canvas, #qrcode img { display: block; }
+
+  .qr-title {
+    font-size: 13px;
+    font-weight: 500;
+    color: var(--text);
+    margin-bottom: 4px;
+  }
+
+  .qr-sub {
+    font-size: 12px;
+    color: var(--text-muted);
+    line-height: 1.5;
+  }
+
+  .qr-arrow {
+    font-size: 18px;
+    color: var(--accent);
+    margin-top: 6px;
+    display: block;
+  }
+
+  .footer {
+    margin-top: 1.25rem;
+    text-align: center;
+    font-size: 11px;
+    color: var(--text-muted);
+    letter-spacing: 0.05em;
+  }
+
+  @media (max-width: 360px) {
+    .qr-section { flex-direction: column; text-align: center; }
+    .qr-arrow { display: none; }
+  }
+</style>
+</head>
+<body>
+
+<div class="card">
+  <div class="card-inner">
+
+    <div class="header">
+      <div class="avatar">YN</div>  <!-- EDIT: your initials -->
+      <span class="badge">Tech Lead</span>
+    </div>
+
+    <p class="name">Your Name</p>  <!-- EDIT: your full name -->
+    <p class="tagline">A short line about what you do.</p>  <!-- EDIT: tagline -->
+
+    <div class="divider"></div>
+
+    <div class="contacts">
+      <a class="btn" href="mailto:email@company.com">  <!-- EDIT: your email -->
+        <div class="btn-icon">
+          <svg viewBox="0 0 24 24" fill="none" stroke="#e03535" stroke-width="1.5">
+            <rect x="2" y="4" width="20" height="16" rx="2"/>
+            <path d="m2 7 10 7 10-7"/>
+          </svg>
+        </div>
+        <div class="btn-label">
+          <span class="btn-label-top">Email</span>
+          <span class="btn-label-main">email@company.com</span>  <!-- EDIT: your email -->
+        </div>
+      </a>
+
+      <a class="btn" href="https://linkedin.com/in/YOUR-PROFILE" target="_blank">  <!-- EDIT: linkedin -->
+        <div class="btn-icon">
+          <svg viewBox="0 0 24 24" fill="#e03535">
+            <path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-4 0v7h-4v-7a6 6 0 0 1 6-6z"/>
+            <rect x="2" y="9" width="4" height="12"/>
+            <circle cx="4" cy="4" r="2"/>
+          </svg>
+        </div>
+        <div class="btn-label">
+          <span class="btn-label-top">LinkedIn</span>
+          <span class="btn-label-main">linkedin.com/in/YOUR-PROFILE</span>  <!-- EDIT: linkedin -->
+        </div>
+      </a>
+    </div>
+
+    <div class="qr-section">
+      <div id="qrcode"></div>
+      <div class="qr-text">
+        <p class="qr-title">Save my contact</p>
+        <p class="qr-sub">Point your camera here to add me directly to your contacts.</p>
+        <span class="qr-arrow">↑</span>
+      </div>
+    </div>
+
+    <div class="footer">made by me &nbsp;·&nbsp; madrid 2026</div>
+
+  </div>
+</div>
+
+<script>
+// ─── EDIT YOUR DETAILS HERE ──────────────────────────────────
+const VCARD = [
+  "BEGIN:VCARD",
+  "VERSION:3.0",
+  "FN:Your Name",                              // full name
+  "ORG:Your Company",                          // company
+  "TITLE:Tech Lead",
+  "TEL;TYPE=CELL:+351910000000",               // mobile
+  "EMAIL;TYPE=WORK:email@company.com",         // work email
+  "URL:https://linkedin.com/in/YOUR-PROFILE",  // linkedin
+  "END:VCARD"
+].join("\n");
+// ─────────────────────────────────────────────────────────────
+
+new QRCode(document.getElementById("qrcode"), {
+  text: VCARD,
+  width: 76,
+  height: 76,
+  colorDark: "#000000",
+  colorLight: "#ffffff",
+  correctLevel: QRCode.CorrectLevel.M
+});
+</script>
+</body>
+</html>
